@@ -1,0 +1,124 @@
+[gd_scene load_steps=16 format=3 uid="uid://dedocv27g40ix"]
+
+[ext_resource type="Script" uid="uid://dy5a2ocpilh5x" path="res://Scripts/Fan.gd" id="1_nfiji"]
+[ext_resource type="Texture2D" uid="uid://cqg52oab2rr5k" path="res://Assets/Fantalatort.png" id="2_nfiji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rog72"]
+size = Vector2(27, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6bxr"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbowg"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rn3eh"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvs0n"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d27k1"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4ku6"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdhxw"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5280g"]
+atlas = ExtResource("2_nfiji")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xp1m3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6bxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbowg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rn3eh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvs0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d27k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4ku6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdhxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5280g")
+}],
+"loop": true,
+"name": &"Fanta",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_nfiji"]
+resource_name = "Fanta"
+length = 0.56667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0506488, 0.114765, 0.181768, 0.274743, 0.38311, 0.46358, 0.53924),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_j6bxr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bbowg"]
+_data = {
+&"Fanta": SubResource("Animation_nfiji"),
+&"RESET": SubResource("Animation_j6bxr")
+}
+
+[node name="Fan" type="Area2D"]
+script = ExtResource("1_nfiji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_rog72")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_xp1m3")
+animation = &"Fanta"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_bbowg")
+}

@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://rehmchqduvb1"]
+
+[ext_resource type="PackedScene" uid="uid://i0qmonu0iypf" path="res://Scenes/AGLAK.tscn" id="1_buff5"]
+[ext_resource type="PackedScene" uid="uid://dedocv27g40ix" path="res://Scenes/fan.tscn" id="2_j4a6o"]
+[ext_resource type="PackedScene" uid="uid://c3uq3w57pf16e" path="res://Scenes/mosa.tscn" id="3_j2lmh"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_buff5")]
+position = Vector2(232, 264)
+
+[node name="Fan" parent="." instance=ExtResource("2_j4a6o")]
+position = Vector2(663, 278)
+
+[node name="Mosa" parent="." instance=ExtResource("3_j2lmh")]
+position = Vector2(487, 428)
+scale = Vector2(2.97231, 2.70091)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(587, 328)
+rotation = -1.457
+scale = Vector2(0.5, 0.5)
